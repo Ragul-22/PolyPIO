@@ -1,0 +1,53 @@
+# Tiny Tapeout project information
+project:
+  title:        "PolyPIO Protocol Emulator"
+  author:       "Ragul"
+  discord:      ""
+  description:  "4-core programmable 16-bit protocol emulator ASIC with fractional dividers, inline CRC-16, edge waits, and open-drain I/O"
+  language:     "Verilog"
+  clock_hz:     50000000
+
+  # Maximum competition tile allocation (32 tiles, ~1.0 mm^2 on IHP CMOS5L)
+  tiles: "8x4"
+
+  top_module:  "tt_um_protocol_emulator"
+
+  source_files:
+    - "project.v"
+    - "polypio_core.v"
+    - "polypio_fifo.v"
+    - "polypio_spi_slave.v"
+
+pinout:
+  # Inputs
+  ui[0]: "HOST_SCK"
+  ui[1]: "HOST_MOSI"
+  ui[2]: "HOST_CS_N"
+  ui[3]: "PROTO_IN3"
+  ui[4]: "PROTO_IN4"
+  ui[5]: "PROTO_IN5"
+  ui[6]: "PROTO_IN6"
+  ui[7]: "PROTO_IN7"
+
+  # Outputs
+  uo[0]: "PROTO_OUT0"
+  uo[1]: "PROTO_OUT1"
+  uo[2]: "PROTO_OUT2"
+  uo[3]: "PROTO_OUT3"
+  uo[4]: "PROTO_OUT4"
+  uo[5]: "PROTO_OUT5"
+  uo[6]: "HOST_IRQ"
+  uo[7]: "HOST_MISO"
+
+  # Bidirectional pins
+  uio[0]: "PROTO_IO0"
+  uio[1]: "PROTO_IO1"
+  uio[2]: "PROTO_IO2"
+  uio[3]: "PROTO_IO3"
+  uio[4]: "PROTO_IO4"
+  uio[5]: "PROTO_IO5"
+  uio[6]: "PROTO_IO6"
+  uio[7]: "PROTO_IO7"
+
+# Do not change!
+yaml_version: 6

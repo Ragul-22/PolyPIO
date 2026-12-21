@@ -1,0 +1,59 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /foss/tools/iverilog/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797858819
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_spi_regs_and_imem (1/10)
+                                                            Verify host SPI interface, version ID, 64-word IMEM R/W, and IRQ output.
+273500.00ns INFO     cocotb.regression                  test.test_spi_regs_and_imem passed
+273500.00ns INFO     cocotb.regression                  running test.test_uart_tx_rx_concurrent (2/10)
+                                                            Run UART TX on Core 0 (uo[0]) looped back to UART RX on Core 1 (uio[3]=pin 11).
+467620.00ns INFO     cocotb.regression                  test.test_uart_tx_rx_concurrent passed
+467620.00ns INFO     cocotb.regression                  running test.test_spi_master_fullduplex (3/10)
+                                                            Run SPI Mode 0 Master on Core 2 (uo[0]=MOSI, uo[1]=SCK, uo[2]=CS_N, uio[0]=MISO).
+541520.00ns INFO     cocotb.regression                  test.test_spi_master_fullduplex passed
+541520.00ns INFO     cocotb.regression                  running test.test_i2c_open_drain_tx (4/10)
+                                                            Verify I2C open-drain START + 8b + ACK + STOP on uio[0]=SDA, uio[1]=SCL.
+665080.00ns INFO     cocotb.regression                  test.test_i2c_open_drain_tx passed
+665080.00ns INFO     cocotb.regression                  running test.test_crc16_inline_frame_tx (5/10)
+                                                            Verify zero-overhead hardware CRC-16-CCITT framing on Core 0.
+767640.00ns INFO     cocotb.regression                  test.test_crc16_inline_frame_tx passed
+767640.00ns INFO     cocotb.regression                  running test.test_cross_core_irq_handshake (6/10)
+                                                            Verify Core 0 IRQ SET 2 releases Core 1 stalled on WAIT 1 IRQ 2 CLR.
+829600.01ns INFO     cocotb.regression                  test.test_cross_core_irq_handshake passed
+829600.01ns INFO     cocotb.regression                  running test.test_manchester_tx (7/10)
+                                                            Verify exact 10BASE-T-style Manchester line-code chips (0->1,0; 1->0,1).
+915360.01ns INFO     cocotb.regression                  test.test_manchester_tx passed
+915360.01ns INFO     cocotb.regression                  running test.test_jtag_shift_engine (8/10)
+                                                            Verify full-duplex JTAG-style TMS/TDI/TCK shift & TDO capture.
+989260.01ns INFO     cocotb.regression                  test.test_jtag_shift_engine passed
+989260.01ns INFO     cocotb.regression                  running test.test_crc16_custom_poly_fuzz (9/10)
+                                                            Randomized fuzz test of inline hardware CRC-16 with both CCITT (0x1021) and IBM (0x8005).
+1273340.01ns INFO     cocotb.regression                  test.test_crc16_custom_poly_fuzz passed
+1273340.01ns INFO     cocotb.regression                  running test.test_reset_and_fifo_clear (10/10)
+                                                            Verify safe reset state (uio_oe == 0) and FIFO clear pulse behavior.
+1310220.01ns INFO     cocotb.regression                  test.test_reset_and_fifo_clear passed
+1310220.01ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test.test_spi_regs_and_imem          PASS      273500.00           7.20      38008.47  **
+                                                        ** test.test_uart_tx_rx_concurrent      PASS      194120.00           6.42      30224.42  **
+                                                        ** test.test_spi_master_fullduplex      PASS       73900.00           1.92      38527.06  **
+                                                        ** test.test_i2c_open_drain_tx          PASS      123560.00           2.99      41258.07  **
+                                                        ** test.test_crc16_inline_frame_tx      PASS      102560.00           2.56      40017.22  **
+                                                        ** test.test_cross_core_irq_handshake   PASS       61960.00           1.44      43124.96  **
+                                                        ** test.test_manchester_tx              PASS       85760.00           2.07      41522.61  **
+                                                        ** test.test_jtag_shift_engine          PASS       73900.00           2.84      26022.03  **
+                                                        ** test.test_crc16_custom_poly_fuzz     PASS      284080.00           7.07      40183.78  **
+                                                        ** test.test_reset_and_fifo_clear       PASS       36880.00           0.92      40087.30  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0                1310220.01          35.43      36979.15  **
+                                                        ********************************************************************************************
+FST info: dumpfile tb.fst opened for output.
