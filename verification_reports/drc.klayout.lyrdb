@@ -2010,17 +2010,5 @@
   </cell>
  </cells>
  <items>
-  <item>
-   <tags/>
-   <category>'M2.b'</category>
-   <cell>tt_um_protocol_emulator</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (94.185,465.59;94.185,465.59)|(93.98,465.635;93.98,465.635)</value>
-   </values>
-  </item>
  </items>
 </report-database>

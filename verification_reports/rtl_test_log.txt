@@ -1,16 +1,16 @@
 rm -f results.xml
 mkdir -p sim_build/rtl
-/usr/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/home/ragul/jana_street/tt_protocol_emulator/test/../src -f sim_build/rtl/cmds.f  /home/ragul/jana_street/tt_protocol_emulator/test/../src/project.v /home/ragul/jana_street/tt_protocol_emulator/test/../src/polypio_core.v /home/ragul/jana_street/tt_protocol_emulator/test/../src/polypio_fifo.v /home/ragul/jana_street/tt_protocol_emulator/test/../src/polypio_spi_slave.v /home/ragul/jana_street/tt_protocol_emulator/test/tb.v
+/foss/tools/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/work/src -f sim_build/rtl/cmds.f  /work/src/project.v /work/src/polypio_core.v /work/src/polypio_fifo.v /work/src/polypio_spi_slave.v /scratch/gls_test/tb.v
 rm -f results.xml
 COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
-	 /usr/bin/vvp -m /home/ragul/rtl2gds/openlane2/.venv/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+	 /foss/tools/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
-     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/ragul/rtl2gds/openlane2/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
-     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/ragul/rtl2gds/openlane2/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797859187
-     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/ragul/rtl2gds/openlane2/.venv/lib/python3.12/site-packages/cocotb
-     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798387359
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
      0.00ns INFO     cocotb.regression                  running test.test_spi_regs_and_imem (1/10)
                                                             Verify host SPI interface, version ID, 64-word IMEM R/W, and IRQ output.
@@ -45,17 +45,17 @@ COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=veri
 1310220.01ns INFO     cocotb.regression                  ********************************************************************************************
                                                         ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ********************************************************************************************
-                                                        ** test.test_spi_regs_and_imem          PASS      273500.00           0.41     663688.83  **
-                                                        ** test.test_uart_tx_rx_concurrent      PASS      194120.00           0.37     520937.65  **
-                                                        ** test.test_spi_master_fullduplex      PASS       73900.00           0.12     602842.82  **
-                                                        ** test.test_i2c_open_drain_tx          PASS      123560.00           0.21     591689.25  **
-                                                        ** test.test_crc16_inline_frame_tx      PASS      102560.00           0.16     641618.24  **
-                                                        ** test.test_cross_core_irq_handshake   PASS       61960.00           0.09     721366.25  **
-                                                        ** test.test_manchester_tx              PASS       85760.00           0.12     688927.59  **
-                                                        ** test.test_jtag_shift_engine          PASS       73900.00           0.12     600317.78  **
-                                                        ** test.test_crc16_custom_poly_fuzz     PASS      284080.00           0.44     641643.02  **
-                                                        ** test.test_reset_and_fifo_clear       PASS       36880.00           0.05     707151.27  **
+                                                        ** test.test_spi_regs_and_imem          PASS      273500.00           0.42     654466.51  **
+                                                        ** test.test_uart_tx_rx_concurrent      PASS      194120.00           0.37     517718.36  **
+                                                        ** test.test_spi_master_fullduplex      PASS       73900.00           0.13     581386.58  **
+                                                        ** test.test_i2c_open_drain_tx          PASS      123560.00           0.21     581648.88  **
+                                                        ** test.test_crc16_inline_frame_tx      PASS      102560.00           0.17     614940.51  **
+                                                        ** test.test_cross_core_irq_handshake   PASS       61960.00           0.09     704113.49  **
+                                                        ** test.test_manchester_tx              PASS       85760.00           0.13     655226.10  **
+                                                        ** test.test_jtag_shift_engine          PASS       73900.00           0.13     573207.65  **
+                                                        ** test.test_crc16_custom_poly_fuzz     PASS      284080.00           0.44     645598.55  **
+                                                        ** test.test_reset_and_fifo_clear       PASS       36880.00           0.05     676579.03  **
                                                         ********************************************************************************************
-                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0                1310220.01           2.11     620144.51  **
+                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0                1310220.01           2.15     610770.60  **
                                                         ********************************************************************************************
 FST info: dumpfile tb.fst opened for output.

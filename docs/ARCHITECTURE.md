@@ -102,7 +102,7 @@ SPI **Mode 0** (`CPOL=0`, `CPHA=0`), MSB-first, 24-bit frame while `HOST_CS_N ==
 | `0x50+6c+2` | `CORE[c].PINCTRL0` | RW | `[3:0]` `out_base`, `[7:4]` `out_cnt` (0..8), `[11:8]` `set_base`, `[15:12]` `set_cnt` (0..5) |
 | `0x50+6c+3` | `CORE[c].PINCTRL1` | RW | `[3:0]` `in_base`, `[7:4]` `sideset_base`, `[10:8]` `sideset_cnt` (0..3), `[12:11]` `sideset_bits` (0..3) |
 | `0x50+6c+4` | `CORE[c].SHIFTCTRL` | RW | `[0]` `in_shiftdir`, `[1]` `out_shiftdir`, `[2]` `autopush`, `[3]` `autopull`, `[8:4]` `push_thresh` (`0`→16), `[13:9]` `pull_thresh` (`0`→16), `[14]` `open_drain_en`, `[15]` `crc_init_ones` |
-| `0x50+6c+5` | `CORE[c].MISC` | RW | W: `[5:0]` `pc_base`, `[6]` force load `PC = pc_base`. R: `{live_pc[5:0], 2'b0, stalled, 1'b0, pc_base[5:0]}` |
+| `0x50+6c+5` | `CORE[c].MISC` | RW | W: `[4:0]` `pc_base`, `[6]` force load `PC = pc_base`. R: `{1'b0, live_pc[4:0], 2'b0, stalled, 2'b0, pc_base[4:0]}` |
 | `0x68..0x6B` | `CRC_VAL[0..3]` | RO | Live 16-bit CRC accumulator for core `c` |
 
 Default reset values for each core: `CLKDIV = 16'h0010` (÷1.0), `wrap_bottom = 0`, `wrap_top = 31`, `push_thresh = 0` (16), `pull_thresh = 0` (16), `out_cnt = 0`, `set_cnt = 0`, `sideset_bits = 0`, `sideset_cnt = 0` (no pins claimed until configured).

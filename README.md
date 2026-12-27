@@ -4,7 +4,7 @@
 
 **Jane Street Protocol Emulator ASIC Competition Entry** · Tiny Tapeout `ttihp27a` (`8x4` tiles) · **IHP SG13CMOS5L**
 
-**PolyPIO** (`tt_um_protocol_emulator`) is a post-fabrication reprogrammable, 4-core 16-bit protocol emulator ASIC inspired by RP2040 PIO and TI PRU. It lets a host microcontroller load compact 16-bit microprograms over SPI after tape-out to emulate, bridge, or reverse-engineer serial protocols with single-cycle determinism at **50–60 MHz** typical.
+**PolyPIO** (`tt_um_protocol_emulator`) is a post-fabrication reprogrammable, 4-core 16-bit protocol emulator ASIC inspired by RP2040 PIO and TI PRU. It lets a host microcontroller load compact 16-bit microprograms over SPI after tape-out to emulate, bridge, or reverse-engineer serial protocols with single-cycle determinism at **50–56 MHz** typical.
 
 ![PolyPIO v1.0 hardened layout on IHP SG13CMOS5L 8x4](docs/layout.png)
 
@@ -14,9 +14,9 @@
 
 ## OpenROAD & KLayout Hardened Layout Gallery
 
-| Full Die — OpenROAD (`1724.16 × 710.64 µm`) | Zoomed Routing Detail (`300 × 180 µm`) |
+| Full Die — KLayout Render (`1724.16 × 710.64 µm`, Metal1–Metal4) | Earlier OpenROAD Routing Zoom (`300 × 180 µm`) |
 | :---: | :---: |
-| ![OpenROAD Full Layout](images/openroad/openroad_full_layout.png) | ![OpenROAD Routing Zoom](images/openroad/openroad_zoom_detail.png) |
+| ![KLayout Full Layout](images/openroad/klayout_full_layout.png) | ![OpenROAD Routing Zoom](images/openroad/openroad_zoom_detail.png) |
 
 Final tapeout deliverables are included in [`gds/`](gds/):
 - [`gds/tt_um_protocol_emulator.gds`](gds/tt_um_protocol_emulator.gds) (`33 MB` — final signed-off GDSII)
@@ -52,17 +52,17 @@ Rendered directly from real VCD traces captured during the `10/10 PASS` testbenc
 | Metric | Result | Details |
 | :--- | :--- | :--- |
 | **Die / Core Area** | `1,724.16 × 710.64 µm` | `1.225 mm²` die / `1.208 mm²` core (`tt_block_8x4_pgvdd.def`) |
-| **Standard Cells** | **31,124** (`418,067 µm²`) | `34.6%` stdcell utilization (`2,379` flip-flops, `301` antenna diodes) |
-| **Wirelength / Vias** | `2.48 m` / `257,408` | `Metal2`–`TopMetal1` routing |
-| **RTL & GLS Verification** | **10 / 10 PASS** | cocotb 2.1.0 + Icarus Verilog (GLS against hardened 31k-cell `nl.v` in `35.4 s`) |
-| **Netgen LVS** | **PASS (0 errors)** | `Circuits match uniquely.` (0 device/net/pin/property mismatches) |
-| **TritonRoute DRC** | **0 errors** | Clean post-antenna-repair routing |
-| **KLayout DRC** | **1 error** (333 rules) | Marginal `M2.b` corner-to-corner spacing (`0.2099 µm` vs `0.210 µm`) — see [VERIFICATION.md](docs/VERIFICATION.md) |
-| **Antenna Check** | **2 marginal pins** | Down from `126 → 25 → 3 → 2` (`Metal3`, `1.07×` and `1.01×`) |
-| **Typical Setup / Hold (50 MHz)** | **`+3.77 ns` / `+0.29 ns`** | **~61.6 MHz** est. Fmax at `1.20 V, 25°C` (`0` hold violations across all 3 PVT corners) |
-| **Fast Setup / Hold (50 MHz)** | `+9.39 ns` / `+0.11 ns` | ~94.2 MHz est. Fmax at `1.32 V, -40°C` |
-| **Slow Setup / Hold (50 MHz)** | `-5.86 ns` / `+0.61 ns` | ~38.7 MHz est. Fmax at `1.08 V, 125°C` (`buf_1` fanout chains; documented in [VERIFICATION.md](docs/VERIFICATION.md)) |
-| **Total Power / IR Drop (Typ)** | **9.13 mW** / **0.01%** | `0.212 mV` worst-case IR drop |
+| **Standard Cells** | **31,180** (`418,130 µm²`) | `34.6%` stdcell utilization (`2,379` flip-flops, `398` antenna diodes) |
+| **Wirelength / Vias** | `2.58 m` / `255,224` | Strictly `Metal2`–`Metal4` routing (**`TopMetal1`: `0 µm`**) |
+| **RTL & GLS Verification** | **10 / 10 PASS** | cocotb + Icarus Verilog (GLS against hardened 31k-cell `nl.v` in `35.4 s`) |
+| **Netgen LVS** | **PASS (0 errors)** | `Circuits match uniquely.` (`31,184` devices, `30,802` nets, 0 mismatches) |
+| **TritonRoute DRC** | **0 errors** | Clean convergence on `Metal1`–`Metal4` |
+| **KLayout DRC** | **0 errors** (333 rules) | Clean across all 333 SG13CMOS5L DRC rules |
+| **Antenna Check** | **0 violations** | `167 → 163 → 34 → 4 → 2 → 0` (43 jumpers + 282 diodes pre-DRT; 0 post-DRT) |
+| **Typical Setup / Hold (50 MHz)** | **`+2.14 ns` / `+0.29 ns`** | **~56.0 MHz** est. Fmax at `1.20 V, 25°C` (`0` hold violations across all 3 PVT corners) |
+| **Fast Setup / Hold (50 MHz)** | `+8.42 ns` / `+0.11 ns` | ~86.3 MHz est. Fmax at `1.32 V, -40°C` |
+| **Slow Setup / Hold (50 MHz)** | `-8.53 ns` / `+0.60 ns` | ~35.0 MHz est. Fmax at `1.08 V, 125°C` (`buf_1` fanout chains; documented in [VERIFICATION.md](docs/VERIFICATION.md)) |
+| **Total Power / IR Drop (Typ)** | **9.13 mW** / **0.015%** | `0.181 mV` worst-case IR drop (`1.19982 V` min `VPWR`) |
 
 ## Included Protocol Programs (`programs/`)
 

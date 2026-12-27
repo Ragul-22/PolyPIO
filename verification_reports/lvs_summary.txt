@@ -1,35 +1,19 @@
-Subcircuit summary:
-Number of devices: 31128                   |Number of devices: 31128                   
-Number of nets: 30843                      |Number of nets: 30843                      
-Netlists match with 49 symmetries.
-Final result: Circuits match uniquely.
+sg13cmos5l_nor4_2 (1)                      |sg13cmos5l_nor4_2 (1)                      
+Number of devices: 31184                   |Number of devices: 31184                   
+Number of nets: 30802                      |Number of nets: 30802                      
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
 
-Cell sg13cmos5l_o21ai_1 (0) disconnected node: Y
-Cell sg13cmos5l_o21ai_1 (0) disconnected node: A1
-Cell sg13cmos5l_o21ai_1 (0) disconnected node: A2
-Cell sg13cmos5l_o21ai_1 (0) disconnected node: B1
-Cell sg13cmos5l_o21ai_1 (0) disconnected node: VDD
-Cell sg13cmos5l_o21ai_1 (0) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13cmos5l_o21ai_1              |Circuit 2: sg13cmos5l_o21ai_1              
--------------------------------------------|-------------------------------------------
-Y                                          |Y                                          
-A1                                         |A1                                         
-A2                                         |A2                                         
-B1                                         |B1                                         
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
+ui_in[7]                                   |ui_in[7]                                   
+ui_in[0]                                   |ui_in[0]                                   
+VPWR                                       |VPWR                                       
+VGND                                       |VGND                                       
+clk                                        |clk                                        
+ena                                        |ena                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
-Device classes sg13cmos5l_o21ai_1 and sg13cmos5l_o21ai_1 are equivalent.
+Device classes tt_um_protocol_emulator and tt_um_protocol_emulator are equivalent.
 
-Cell sg13cmos5l_decap_8 (0) disconnected node: VDD
-Cell sg13cmos5l_decap_8 (0) disconnected node: VSS
-
-Subcircuit pins:
-Circuit 1: sg13cmos5l_decap_8              |Circuit 2: sg13cmos5l_decap_8              
--------------------------------------------|-------------------------------------------
-VDD                                        |VDD                                        
-VSS                                        |VSS                                        
----------------------------------------------------------------------------------------
+Final result: Circuits match uniquely.
+.

@@ -43,6 +43,7 @@
     "M1.g": 0,
     "M1.i": 0,
     "M2.a": 0,
+    "M2.b": 0,
     "M2.e": 0,
     "M2.f": 0,
     "M2.g": 0,
@@ -330,6 +331,5 @@
     "CMOS5L.FORB.nBuLay": 0,
     "CMOS5L.FORB.MIM": 0,
     "CMOS5L.FORB.Vmim": 0,
-    "M2.b": 1,
-    "total": 1
+    "total": 0
 }

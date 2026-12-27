@@ -2,7 +2,7 @@
 PolyPIO cocotb Verification Suite
 
 Tests:
-  1. Host SPI register read/write & full 64-word IMEM check
+  1. Host SPI register read/write & full 32-word IMEM check
   2. Concurrent UART 8N1 TX (Core 0) -> RX (Core 1) loopback
   3. Full-duplex SPI Mode 0 Master (Core 2) with CS_N/SCK side-set
   4. True open-drain I2C Byte TX (Core 3): START + 8b + ACK + STOP
@@ -161,7 +161,7 @@ def pack_shiftctrl(in_dir=0, out_dir=0, autopush=0, autopull=0,
 
 @cocotb.test()
 async def test_spi_regs_and_imem(dut):
-    """Verify host SPI interface, version ID, 64-word IMEM R/W, and IRQ output."""
+    """Verify host SPI interface, version ID, 32-word IMEM R/W, and IRQ output."""
     cocotb.start_soon(Clock(dut.clk, 20, unit="ns").start())
     await reset_dut(dut)
 

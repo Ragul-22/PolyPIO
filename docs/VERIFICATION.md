@@ -23,46 +23,50 @@ All tests are open-source and run directly via **cocotb 2.1.0 + Icarus Verilog**
 | `test_crc16_custom_poly_fuzz` | Seeded randomized fuzz test (`random.Random(20270118)`) verifying inline CRC-16 against Python reference model across both `0x1021` (CCITT) and `0x8005` (IBM/USB). | PASS | PASS (284.1 µs) |
 | `test_reset_and_fifo_clear` | Safe reset state (`uio_oe == 0`), TX FIFO full flag at depth 4, and single-cycle `FIFO_CLR` recovery. | PASS | PASS (36.9 µs) |
 
-- **Gate-Level Simulation Summary:** **`10/10 PASS`** (`0` fail, `0` skip, `1,310,220 ns` simulated in `35.43 s` wall time on Icarus Verilog 14.0 + `sg13cmos5l_stdcell.v` + `sg13cmos5l_udp.v` + `sg13cmos5l_io.v` against the hardened 31,124-cell `tt_um_protocol_emulator.nl.v`).
+- **Gate-Level Simulation Summary:** **`10/10 PASS`** (`0` fail, `0` skip, `1,310,220 ns` simulated in `35.38 s` wall time on Icarus Verilog + `sg13cmos5l_stdcell.v` + `sg13cmos5l_udp.v` + `sg13cmos5l_io.v` against the hardened 31,180-cell `tt_um_protocol_emulator.nl.v`).
 
 ### Bugs Caught & Fixed During Verification
 1. **SPI Read Address Timing (`polypio_spi_slave.v`)**: Latching `bus_rdata` on the same clock edge as `bus_addr <= new_addr` returned stale data; fixed with a 1-cycle `rd_latch` stage before `bus_rd_en` FIFO pop.
 2. **Side-Set Overwrite Hazard (`polypio_core.v`)**: Separate non-blocking assignments to `out_val` for `sideset` and `OUT`/`MOV`/`SET` dropped side-set updates; replaced with a combinational `out_with_ss` merge wire.
 3. **Disabled Core Pin Ownership (`project.v`)**: Reset default `cfg_pinctrl0 = 0x1010` caused disabled higher-priority cores to mask pin `0`; fixed by resetting `cfg_pinctrl0 = 0x0000` and gating output arbitration by `core_en[g]`.
 
-## 3. Physical Hardening & Sign-Off Results (`polypio_run3_drt`)
+## 3. Physical Hardening & Sign-Off Results (`Metal1–Metal4`, Tiny Tapeout `ttihp27a` Compliant)
 
 - **PDK / Tools:** `ihp-sg13cmos5l` via LibreLane (`hpretl/iic-osic-tools:latest`, 12 threads)
 - **Floorplan:** Tiny Tapeout `8x4` (`tt_block_8x4_pgvdd.def`, die `1724.16 × 710.64 µm` = `1.225 mm²`, core `1.208 mm²`)
-- **Tuning:** `PL_TARGET_DENSITY_PCT=40`, `GRT_ADJUSTMENT=0.25`, `GPL_CELL_PADDING=2`, `DPL_CELL_PADDING=2`, `CLOCK_PERIOD=20` ns (50 MHz)
+- **Tuning (`src/config.json`):** `RT_MAX_LAYER="Metal4"`, `PL_TARGET_DENSITY_PCT=48`, `PL_ROUTABILITY_DRIVEN=1`, `GRT_ADJUSTMENT=0.15`, `GRT_LAYER_ADJUSTMENTS=[0.0, 0.50, 0.25, 0.05, 0.0]`, `GPL_CELL_PADDING=2`, `DPL_CELL_PADDING=2`, `GRT_ANTENNA_REPAIR_ITERS=6`, `DRT_ANTENNA_REPAIR_ITERS=6`, `CLOCK_PERIOD=20` ns (50 MHz)
 
 | Metric | Value | Notes |
 | :--- | :--- | :--- |
-| **Standard Cells** | **31,124** (`418,067 µm²`) | `34.6%` stdcell utilization (`2,379` seq cells, `301` antenna diodes) |
-| **Fill Cell Area** | `790,106 µm²` | Total core area `1,208,170 µm²` |
-| **Total Wirelength** | `2,476,596 µm` (`2.48 m`) | `257,408` vias (`Metal2`–`TopMetal1`) |
-| **TritonRoute DRC** | **0 errors** | Clean convergence after 3 automatic post-route antenna repair passes |
-| **Netgen LVS** | **PASS (0 errors)** | `Circuits match uniquely.` — 0 device/net/pin/property mismatches |
-| **KLayout DRC** | **1 error** (of 333 rules) | Single marginal `M2.b` corner-to-corner spacing edge-pair at `(94.185, 465.59) | (93.98, 465.635)` (`0.2099 µm` vs `0.210 µm` min) |
-| **Post-Route Antennas** | **2 marginal pins** | Reduced from `126` → `25` → `3` → `2` (`Metal3`, `1.07×` and `1.01×` ratio) |
+| **Standard Cells** | **31,180** (`418,130 µm²`) | `34.6%` stdcell utilization (`2,379` seq cells, `398` antenna diodes) |
+| **Fill Cell Area** | `790,042 µm²` | Total core area `1,208,170 µm²` (`87,284` fill cells) |
+| **Total Wirelength** | `2,578,956 µm` (`2.58 m`) | `255,224` vias (`Metal2`: `788,008 µm`, `Metal3`: `1,454,568 µm`, `Metal4`: `336,378 µm`, **`TopMetal1`: `0 µm`**) |
+| **TritonRoute DRC** | **0 errors** | Clean convergence (`23,013 → 11,693 → 10,862 → 1,156 → 420 → 168 → 137 → ... → 0`) |
+| **Netgen LVS** | **PASS (0 errors)** | `Circuits match uniquely.` (`31,184` devices, `30,802` nets, 0 mismatches) |
+| **KLayout DRC** | **0 errors** (of 333 rules) | Clean across all 333 SG13CMOS5L DRC rules (including `M2.b`) |
+| **Post-Route Antennas** | **0 violations** | Reduced from `167 → 163 → 34 → 4 → 2 → 0` (43 jumpers + 282 diodes pre-DRT; 0 post-DRT) |
+| **Forbidden `TopMetal1` Shapes** | **0** | `TopMetal1` drawing/pin/label = `0 / 0 / 0` shapes (Tiny Tapeout precheck compliant) |
 | **Disconnected Critical Pins** | **0** | 1 non-critical unused port (`ena`) |
 | **Total Power (Typ)** | **9.13 mW** | `1.20 V, 25°C` |
-| **IR Drop (VGND, Typ)** | **0.01%** avg/worst | `0.027 mV` avg / `0.212 mV` worst across final metrics |
+| **IR Drop (VPWR/VGND, Typ)** | **`0.027 mV` avg / `0.181 mV` worst** | `0.015%` worst-case drop (`1.19982 V` min `VPWR`) |
 
 ### Post-RCX Multi-Corner Static Timing Analysis (50 MHz / `20 ns` period)
 
 | Corner | Hold WS | Hold Vio | Setup WS | Setup Vio | Est. Fmax |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Fast** (`1.32 V, -40°C`) | `+0.108 ns` | `0` | **`+9.389 ns`** | `0` | ~94.2 MHz |
-| **Typical** (`1.20 V, 25°C`) | **`+0.287 ns`** | `0` | **`+3.773 ns`** | `0` | **~61.6 MHz** |
-| **Slow** (`1.08 V, 125°C`) | `+0.606 ns` | `0` | `-5.859 ns` | `533` | ~38.7 MHz |
+| **Fast** (`1.32 V, -40°C`) | `+0.107 ns` | `0` | **`+8.418 ns`** | `0` | ~86.3 MHz |
+| **Typical** (`1.20 V, 25°C`) | **`+0.286 ns`** | `0` | **`+2.137 ns`** | `0` | **~56.0 MHz** |
+| **Slow** (`1.08 V, 125°C`) | `+0.605 ns` | `0` | `-8.531 ns` | `575` | ~35.0 MHz |
 
-> **Timing Note:** Hold timing is **clean across all three PVT corners**, and 50 MHz passes comfortably at typical (`+3.77 ns` slack, ~61.6 MHz) and fast (`+9.39 ns`) corners. Inspection of `nom_slow_1p08V_125C/max.rpt` shows the slow-corner bottleneck is dominated by chains of minimum-drive `sg13cmos5l_buf_1` fanout buffers (e.g., `core_dbg_pc[0][0]` → `fanout2751/2750/2749`), leaving ~4–6 ns of easy upsizing headroom for a future spin.
+> **Timing Note:** Hold timing is **clean across all three PVT corners**, and 50 MHz passes comfortably at typical (`+2.14 ns` slack, ~56.0 MHz) and fast (`+8.42 ns`) corners. Inspection of `nom_slow_1p08V_125C/max.rpt` shows the slow-corner bottleneck is dominated by chains of minimum-drive `sg13cmos5l_buf_1` fanout buffers (starting from `core_dbg_pc[2][4]` → `fanout2624/2623/2352/2343/2342/2019`), leaving significant upsizing headroom for a future spin.
 
-## 4. Known Items Before Final Shuttle Freeze
-1. **1 KLayout `M2.b` corner-spacing error** at `(94.08, 465.61)` (`0.2099 µm` vs `0.210 µm` Metal2 spacing) — should be cleared to `0` DRC during the Tiny Tapeout `ttihp27a` CI run or via a minor spacing tweak / re-route.
-2. **2 marginal Metal3 antenna pins** (`net3144` `1.07×`, `_09637_` `1.01×`) — resolvable by increasing `DRT_ANTENNA_REPAIR_ITERS` from `3` to `4` (or inserting 2 diodes).
-3. **Slow-corner setup slack (`-5.86 ns` at `1.08 V, 125°C`)** — meets 50–60 MHz typical; resizing `buf_1` chains closes slow-corner 50 MHz if required.
+## 4. GDS CI Fix Summary & Remaining Timing Note
+- **Fixed Tiny Tapeout `ttihp27a` GDS build:**
+  1. Enforced `"RT_MAX_LAYER": "Metal4"` to eliminate the forbidden `TopMetal1` shapes present in the initial standalone hardening run.
+  2. Set `"PL_TARGET_DENSITY_PCT": 48` (with `"GPL_CELL_PADDING": 2`, `"DPL_CELL_PADDING": 2`, and `"PL_ROUTABILITY_DRIVEN": 1`), clearing `GPL-0302` (`min feasible density = 0.41`).
+  3. Added `"GRT_LAYER_ADJUSTMENTS": [0.0, 0.50, 0.25, 0.05, 0.0]` with `"GRT_ADJUSTMENT": 0.15` to offload vertical routing from congested `Metal2` onto `Metal4` (`4.56% → 20.78%` GRT demand, `0/0/0` overflow in `11 s`).
+  4. Raised `"GRT_ANTENNA_REPAIR_ITERS"` and `"DRT_ANTENNA_REPAIR_ITERS"` to `6`, clearing all antenna violations to `0`.
+- **Remaining timing note (non-blocking for 50 MHz typical):** Slow-corner setup slack (`-8.53 ns` at `1.08 V, 125°C`) meets 50–56 MHz typical; resizing `buf_1` chains closes slow-corner 50 MHz if required.
 
 ## 5. Disclosure of AI Tool Usage
 Per the competition guidelines, AI coding assistance (Google Antigravity) was used to help draft the architecture specification, initial Verilog RTL modules, Python assembler, example `.pasm` protocol programs, cocotb testbench, and documentation. All RTL was linted, simulated in both RTL and post-hardening gate-level simulation, hardened on `ihp-sg13cmos5l` via LibreLane, and reviewed iteratively based on actual simulator, STA, DRC, and LVS tool output.

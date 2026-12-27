@@ -1,6 +1,6 @@
 # PolyPIO Post-Silicon Validation & Bring-Up Guide
 
-Target board: **Tiny Tapeout Demo Board (RP2350 host, 3.3 V I/O, 60 MHz max confirmed clock)**.
+Target board: **Tiny Tapeout Demo Board (RP2350 host, 3.3 V I/O, 50 MHz nominal / ~56 MHz est. typical Fmax)**.
 
 > **Important Note on Physical Pin Placement:** On the Tiny Tapeout CMOS5L shuttle, physical pin coordinates around the `8x4` macro boundary are **fixed by `tt_block_8x4_pgvdd.def`** so the chip connects to the shuttle mux. Logical pins are grouped cleanly on the header for easy oscilloscope/logic-analyzer probing:
 > - **Inputs (`ui[7:0]`):** `ui[2:0]` = Host SPI (`SCK`, `MOSI`, `CS_N`), `ui[7:3]` = Protocol inputs.

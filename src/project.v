@@ -66,7 +66,7 @@ module tt_um_protocol_emulator (
     );
 
     // -------------------------------------------------------------------------
-    // Shared IMEM (64 x 16-bit) & global CSRs
+    // Shared IMEM (32 x 16-bit) & global CSRs
     // -------------------------------------------------------------------------
     reg [15:0] imem [0:IMEM_DEPTH-1];
 
